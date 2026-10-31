@@ -150,6 +150,7 @@ Arayüz terimi kod adıyla aynı olmak zorunda değil; anahtar (`<modül>.<ekran
 | Süper Admin | Super Admin | Platform rolü (`SUPER_ADMIN`). | yüksek |
 | Okul Yöneticisi (rol) | School Administrator | `SCHOOL_ADMIN`; seed açıklaması "Müdür". Rol adı olarak "Principal" değil "School Administrator": rolü müdür dışında biri de taşıyabilir. Bkz. §17 S-19. | orta |
 | Müdür | Principal | | yüksek |
+| Rol-izin matrisi | Role-permission matrix | İzin kodu `roles.manage`. | yüksek |
 | Müdür Yardımcısı | Vice Principal | `VICE_PRINCIPAL`. US'de "Assistant Principal" de yaygın; kod adıyla aynı olan seçildi. | orta |
 | İdare | Administration | "İdare onayı" → "administration approval". | yüksek |
 | Okul Müdürlüğü (duyuru imzası) | Principal's Office | | orta |
@@ -212,7 +213,7 @@ Arayüz terimi kod adıyla aynı olmak zorunda değil; anahtar (`<modül>.<ekran
 | Devamsızlık özeti | Absence summary | | yüksek |
 | Mazeret | Excuse | UI `excuse`. "Absence excuse" bağlam gerekirse. | yüksek |
 | Mazeret bildir | Submit an excuse | | yüksek |
-| Yeni mazeret bildirimi | New absence excuse | Bildirim `ATT_EXCUSE_SUBMITTED`. | yüksek |
+| Yeni mazeret bildirimi | New excuse request | Bildirim `ATT_EXCUSE_SUBMITTED`. (Faruk adına karar 2026-11-01; §17.1 ile tekleştirildi) | yüksek |
 | Sağlık raporu | Medical certificate | "Doctor's note" daha gündelik; resmî belge olduğu için "medical certificate". | orta |
 | Dilekçe | Written request | Bağlama göre "parent's letter". | orta |
 | Destekleyici belge | Supporting document | | yüksek |
@@ -226,6 +227,7 @@ Arayüz terimi kod adıyla aynı olmak zorunda değil; anahtar (`<modül>.<ekran
 | Alınmayanlar | Not taken | Liste başlığı: "Attendance not taken". | yüksek |
 | Yoklama hatırlatması | Attendance reminder | | yüksek |
 | Günlük yoklama özeti | Daily attendance summary | | yüksek |
+| Toplu işaretleme (yoklama) | Bulk marking | İzin kodu `attendance.manage`. | yüksek |
 | Öğrenci ilk derse gelmedi | Student absent from first period | Bildirim `ATT_ABSENT`. | yüksek |
 | Canlı pano | Live dashboard | | yüksek |
 | Devam sorgusu (Şu an okulda mı?) | Attendance lookup | | orta |
@@ -267,7 +269,7 @@ Arayüz terimi kod adıyla aynı olmak zorunda değil; anahtar (`<modül>.<ekran
 | Not defteri | Gradebook | Kod `GradeBook`. | yüksek |
 | Not girişi | Grade entry | | yüksek |
 | Eksik not girişi hatırlatması | Missing grade entry reminder | | yüksek |
-| Sınav notu girildi | New exam grade published | Bildirim `GRADE_PUBLISHED`. | yüksek |
+| Sınav notu yayınlandı | New exam grade published | Bildirim `GRADE_PUBLISHED`. | yüksek |
 | Sınav (not defteri sütunu) | Exam | UI `assessment`. "1. Sınav" → "Exam 1". Numaralandırma dönem içinde. | yüksek |
 | Değerlendirme | Assessment | Genel kavram (sütun); sözlü/performans/proje dahil. | yüksek |
 | Yazılı | — (kullanılmaz) | UI kuralı: "Yazılı" deme. Yalnız tarif gerekirse "written exam". OYSS bağlamında MEB metni "yazılı" diyor — orada da "Exam" (bkz. §13). | yüksek |
@@ -325,6 +327,7 @@ Arayüz terimi kod adıyla aynı olmak zorunda değil; anahtar (`<modül>.<ekran
 | Merkezi sınav takvimi | Central exam calendar | | yüksek |
 | Ülke geneli sınav | Nationwide exam | | yüksek |
 | Okul geneli sınav | School-wide exam | | yüksek |
+| Mazeret sınavı | Make-up exam | Arayüz zaten kullanıyor (`makeup/en.json`). İzin kodu `exams.makeup.manage`. | yüksek |
 
 ---
 
@@ -335,6 +338,7 @@ Arayüz terimi kod adıyla aynı olmak zorunda değil; anahtar (`<modül>.<ekran
 | Ders (müfredat dersi, genel kavram) | Subject | Ders **adları** çevrilmez (§16). "Ders seç" → "Select subject". UI `course`, kod `Subject`. | orta |
 | Ders (programdaki tek ders, zaman dilimi) | Lesson | "Bugün 6 dersin var" → "You have 6 lessons today". | yüksek |
 | Ders saati (zil periyodu) | Period | "3. ders" → "Period 3". | yüksek |
+| Branş–ders uygunluk kuralı | Subject area–subject eligibility rule | İzin kodu `assignments.manage-branch-rules`. "Branş" → "Subject area". | orta |
 | Ders programı | Class schedule | UI `schedule`, kod `Timetable`. Bkz. §17 S-6. | orta |
 | Haftalık ders programı | Weekly schedule | | yüksek |
 | Programım | My Schedule | | yüksek |
@@ -470,6 +474,7 @@ Arayüz terimi kod adıyla aynı olmak zorunda değil; anahtar (`<modül>.<ekran
 | Hedef kitle | Audience | | yüksek |
 | Okul geneli / Şube kapsamı | School-wide / Class-specific | | orta |
 | Moderasyon (serbest / eşikli) | Moderation (open / approval required) | | orta |
+| Moderasyon modu | Moderation mode | İzin kodu `announcements.moderate`. | orta |
 | Gelen kutusu | Inbox | | yüksek |
 | Gönderim kanalı | Delivery channel | Uygulama içi / Push / E-posta → In-app / Push / Email | yüksek |
 | Gönderim raporu | Delivery report | | yüksek |
@@ -518,6 +523,7 @@ Arayüz terimi kod adıyla aynı olmak zorunda değil; anahtar (`<modül>.<ekran
 | Giriş / Çıkış | Sign in / Sign out | | yüksek |
 | Şifre / Parola | Password | | yüksek |
 | Şifre sıfırlama | Reset password | | yüksek |
+| Hesap kilidini aç | Unlock account | İzin kodu `accounts.unlock`. | yüksek |
 | Davet bağlantısı | Invitation link | | yüksek |
 
 ---
@@ -656,7 +662,7 @@ Yukarıdaki bölümlerde geçmeyenler:
 
 ### 15.5 İzin (yetki) açıklamaları — fiil sözlüğü
 
-İzin seed'indeki ~120 açıklama bu fiil eşlemesiyle çevrilir: görüntüle → View; düzenle → Edit; güncelle → Update; ekle / oluştur → Add / Create; sil → Delete; yönet → Manage; yayınla → Publish; geri çek → Withdraw; onayla / reddet → Approve / Reject; ata → Assign; dışa aktar → Export; Excel'e aktar → Export to Excel; Excel'den aktar → Import from Excel; arşivle → Archive; kilitle → Lock; yükle (dosya) → Upload; indir → Download. Teknik parantezler ("ABAC broad scope", "legacy", "SuperAdmin-only") ya kaldırılır ya da olduğu gibi kalır; çevrilmez.
+İzin seed'indeki ~120 açıklama bu fiil eşlemesiyle çevrilir: görüntüle → View; düzenle → Edit; güncelle → Update; ekle / oluştur → Add / Create; sil → Delete; yönet → Manage; yayınla → Publish; geri çek → Withdraw; onayla / reddet → Approve / Reject; ata → Assign; dışa aktar → Export; Excel'e aktar → Export to Excel; Excel'den aktar → Import from Excel; arşivle → Archive; kilitle → Lock; yükle (dosya) → Upload; indir → Download. Teknik parantezler ("ABAC broad scope", "legacy", "SuperAdmin-only") ya kaldırılır ya da olduğu gibi kalır; çevrilmez. Kullanımdan kalkmış (eski) yetkilerin açıklamasının sonuna tr'de " (eski)", en'de " (deprecated)" eki gelir ("legacy" parantezinin sabit karşılığı).
 
 ### 15.6 Ortak durumlar ve eylemler
 
@@ -681,6 +687,7 @@ Yukarıdaki bölümlerde geçmeyenler:
 | Gerekçe / Sebep | Reason | yüksek |
 | Dosya / Ek | File / Attachment | yüksek |
 | Depolama kotası | Storage quota | yüksek |
+| Dosya kategori politikası | File category policy | yüksek |
 | Rapor (modül) | Reports | yüksek |
 | Finans / Cari hesap / Ücretlendirme / Taksit / İndirim / Burs | Finance / Account statement / Tuition / Installment / Discount / Scholarship | orta |
 
@@ -703,6 +710,7 @@ Bu kalemler İngilizce arayüzde de Türkçe kaynak biçimiyle görünür; sözl
 | Kullanıcının yazdığı her içerik (duyuru, ödev, not, açıklama, görüşme notu, duyuru şablonu) | ADR 0029. |
 | Kalıcı kodlar: sınav türü `VZ1`, `SZ`, `PER`, `PRJ`; rol kodları; izin kodları; olay anahtarları (`ATT_THRESHOLD` …) | Anahtar, görünen metin değil. |
 | Kısaltmalar: MEB, e-Okul, MEBBİS, OYSS, KVKK, LGS, YKS, RAM, BİLSEM, T.C. | Korunur; açılım §13. |
+| **KVKK onay bloğu** (aydınlatma metni + açık rıza metni; başlık + içerik) | Her dilde Türkçe gösterilir, en kaydı açılmaz (Faruk, 2026-11-01). |
 | Atatürk | Özel isim. |
 | OKSİS (ürün adı) | Marka. |
 
