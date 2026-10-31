@@ -125,3 +125,5 @@ Göç sırasında yeni yazılan her kod baştan anahtarla yazılır (zemin bitti
 ## Geri alma maliyeti
 
 **Orta.** Zemin aşaması geri alınabilir (Türkçe görünüm değişmez). Modül göçü başladıktan sonra geri dönmek, anahtarları yeniden sabit metne çevirmek demektir; anlamlı değil. Tolgee bırakılırsa JSON dosyaları depoda kalır, B seçeneğine düşülür.
+
+**Güncelleme 2026-11-01 (Faruk):** KVKK onay başlığı da çevrilmez; onay bloğu her dilde Türkçe. Dilim C'deki `ConsentBundle.TitleKey` / `reference.consent-bundle.*` çevirisi kullanılmaz ve kaldırılacak.

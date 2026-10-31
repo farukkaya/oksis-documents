@@ -45,7 +45,7 @@
 
 ### 3.2 Onay (KVKK) metinleri
 
-- Onay **içeriği** hukuki metindir ve her dilde Türkçe gösterilir; yalnız başlık çevrilir. Bu anahtarlar `en.json`'da bulunmaz ve `consentStatement(key)` (`packages/i18n/src/consent.ts`) ile gömülü `tr`'den okunur. Bekçi testi `en`'de bu anahtarı görürse kırmızı olur.
+- Onay **bloğu** (başlık + içerik) hukuki metindir ve her dilde Türkçe gösterilir (Faruk, 2026-11-01). Bu anahtarlar `en.json`'da bulunmaz ve `consentStatement(key)` (`packages/i18n/src/consent.ts`) ile gömülü `tr`'den okunur. Bekçi testi `en`'de bu anahtarı görürse kırmızı olur. Bekçi, bu anahtarların tr dışı hiçbir dil dosyasında bulunmamasını ve apps/ altında `t()` ile okunmamasını denetler. Başlık ya da beyan değişirse ConsentBundle sürümü de artırılır.
 
 ### 3.3 Mobil anahtarlar
 
