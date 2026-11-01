@@ -56,7 +56,8 @@ Varsayılan A'dır. B'yi yalnız kuralın farkı kullanıcıyı yanıltacaksa ku
 - Cümle içinde alan terimleri küçük harfle yazılır ("your homeroom teacher"); özel adlar (MEB, resmî tatiller, rol adları menüde) büyük.
 - Türkçe kaynaktaki BÜYÜK HARF vurgusu İngilizceye taşınmaz.
 - **Türkçede de aynı kural (2026-10-26):** sayfa/sekme/bölüm/modal başlıkları Title Case ("Veli Toplantısı Ayarları"); düğmeler ve soru başlıkları sentence case ("Değişiklikleri kaydet", "Save changes"). **Başlık anahtarı düğmede yeniden kullanılmaz;** düğme için ayrı `.confirm`/`.action` anahtarı açılır (başlık Title Case, düğme sentence case).
-- **Türkçe istisnası (2026-11-01, Faruk kararı):** Türkçede sütun başlıkları, özet kutusu (KPI) etiketleri ve form etiketleri Title Case yazılır ("Öğrenci Adı", "Son Tarih", "Devamsızlık Oranı", "Doğum Tarihi"). İngilizcede bunlar sentence case kalır ("Student name", "Due date", "Absence rate", "Date of birth"). Durum rozetleri, düğmeler ve mesajlar iki dilde de sentence case olur.
+- **Türkçe istisnası (2026-11-01, Faruk kararı):** Türkçede sütun başlıkları, özet kutusu (KPI) etiketleri ve form etiketleri Title Case yazılır ("Öğrenci Adı", "Son Tarih", "Devamsızlık Oranı", "Doğum Tarihi"). İngilizcede bunlar sentence case kalır ("Student name", "Due date", "Absence rate", "Date of birth"). Durum rozetleri ve mesajlar iki dilde de sentence case olur.
+- **Türkçe düğme istisnası (2026-11-01, Faruk kararı):** Türkçe düğmeler Title Case yazılır ("Yeni Ders", "Taslağı Kaydet", "Tekrar Dene"); İngilizce düğmeler sentence case kalır ("New course", "Save draft"). Bu madde yukarıdaki 2026-10-26 satırındaki Türkçe düğme kuralının yerini alır; soru başlıkları iki dilde sentence case kalır. Başlık anahtarı yine düğmede kullanılmaz (en'de biçimler ayrışır).
 
 ### 1.5 Ton ve dil bilgisi
 
