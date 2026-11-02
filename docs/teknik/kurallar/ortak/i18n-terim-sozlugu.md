@@ -62,8 +62,10 @@ Varsayılan A'dır. B'yi yalnız kuralın farkı kullanıcıyı yanıltacaksa ku
 ### 1.5 Ton ve dil bilgisi
 
 - Ton: sade, doğrudan, kibar; "you" ile hitap. Türkçedeki "sen/siz" ayrımı İngilizcede yoktur, her ikisi "you".
-- Düğmeler emir kipinde fiil: "Kaydet" → "Save", "Yayınla" → "Publish". "Vazgeç" → "Cancel".
-- Durumlar sıfat/geçmiş zaman: "Yayınlandı" → "Published", "İptal" (durum) → "Canceled".
+- Düğmeler emir kipinde fiil: "Kaydet" → "Save", "Yayımla" → "Publish". "Vazgeç" → "Cancel".
+- Durumlar sıfat/geçmiş zaman: "Yayımlandı" → "Published", "İptal" (durum) → "Canceled".
+- **Yayımlamak / yayınlamak (Türkçe yazım, 2026-11-02):** duyuru, not, sonuç, karne, program, menü, belge kullanıcıya açıldığında TDK'ye göre **"yayımlamak"** kullanılır ("Yayımla", "Yayımlandı", "yayımlanma tarihi"). "Yayınlamak" yalnız radyo/TV yayını anlamındadır; OKSİS arayüzünde geçmez. İngilizcesi her durumda "Publish" / "Published". Durum adı "Yayında" ve "Yayından geri al" olduğu gibi kalır (yayında olmak = erişime açık).
+- **Olumsuz kısaltma (2026-11-02, Faruk kararı):** İngilizcede "can't" yazılır, "cannot" yazılmaz ("You can't edit a locked grade"). Aynı ton gereği diğer olumsuz yardımcı fiiller de kısaltılır: don't, doesn't, isn't, aren't, wasn't, hasn't, haven't, couldn't, won't, wouldn't, shouldn't (bağlayıcı); mevcut en metinleri zaten büyük ölçüde bu biçimde ("isn't available", "doesn't support", "hasn't been granted", "Couldn't display"). Kısaltma yapılmayan yerler: yasal/KVKK metni (zaten çevrilmez, §16), "not" vurgusu taşıyan durum rozetleri ("Not taken", "Not attending") ve olumlu kısaltmalar (it's, you're) — olumlu kısaltmalar zorunlu değildir, cümle akışına bırakılır.
 - **Çoğul:** İngilizce tekil/çoğul ayrımı ICU plural ile kurulur ("1 day / 2 days", "1 absence / 3 absences"); Türkçedeki "3 gün" kalıbı doğrudan kopyalanmaz.
 - **Sıra sayıları:** "1. Sınav" → "Exam 1"; "3. ders" → "Period 3"; "9. Sınıf" → "Grade 9"; "1. Dönem" → "Semester 1"; "1. tercih" → "1st choice". Türkçedeki "N." biçimi İngilizceye taşınmaz.
 - **Homework sayılamaz:** "bir ödev" → "a homework assignment", "3 ödev" → "3 assignments", "ödevler" (modül) → "Homework". "a homework" / "homeworks" yasak.
@@ -270,7 +272,7 @@ Arayüz terimi kod adıyla aynı olmak zorunda değil; anahtar (`<modül>.<ekran
 | Not defteri | Gradebook | Kod `GradeBook`. | yüksek |
 | Not girişi | Grade entry | | yüksek |
 | Eksik not girişi hatırlatması | Missing grade entry reminder | | yüksek |
-| Sınav notu yayınlandı | New exam grade published | Bildirim `GRADE_PUBLISHED`. | yüksek |
+| Sınav notu yayımlandı | New exam grade published | Bildirim `GRADE_PUBLISHED`. | yüksek |
 | Sınav (not defteri sütunu) | Exam | UI `assessment`. "1. Sınav" → "Exam 1". Numaralandırma dönem içinde. | yüksek |
 | Değerlendirme | Assessment | Genel kavram (sütun); sözlü/performans/proje dahil. | yüksek |
 | Yazılı | — (kullanılmaz) | UI kuralı: "Yazılı" deme. Yalnız tarif gerekirse "written exam". OYSS bağlamında MEB metni "yazılı" diyor — orada da "Exam" (bkz. §13). | yüksek |
@@ -294,7 +296,7 @@ Arayüz terimi kod adıyla aynı olmak zorunda değil; anahtar (`<modül>.<ekran
 | Yayından geri al | Unpublish | | yüksek |
 | Denetim izi | Audit trail | | yüksek |
 | Karne | Report card | UI `reportCard`. | yüksek |
-| Karne yayınlandı | Report card published | | yüksek |
+| Karne yayımlandı | Report card published | | yüksek |
 | Takdir belgesi | High Honors certificate | Bkz. §17 S-8. MEB: dönem ağırlıklı ortalaması 85 ve üzeri — eşik ve madde numarası **doğrulanmadı** (ikincil kaynak: OÖKY "md. 157/160" çelişkili). | düşük |
 | Teşekkür belgesi | Honors certificate | Bkz. §17 S-8. 70–84,99 (doğrulanmadı). | düşük |
 | Takdir / Teşekkür alt sınırı | High Honors / Honors threshold | Okul ayarı. | orta |
@@ -314,6 +316,7 @@ Arayüz terimi kod adıyla aynı olmak zorunda değil; anahtar (`<modül>.<ekran
 | Planlanmış sınav | Scheduled exam | | yüksek |
 | Sınav saati | Exam period | Ders saatine yerleşen sınav. | orta |
 | Saat isteği (ödünç ders saati) | Period request | "Hour request" anlaşılmaz; okul dili "period". | orta |
+| Saat sahibi (öğretmen) | Host teacher | Sınavın yerleşeceği ders saatinin asıl öğretmeni; saat isteğini kabul/ret eder, yoklamayı yine o alır. Oturum 12'de tr "ev sahibi öğretmen" → "saat sahibi öğretmen" yapıldı; en zaten "host teacher" (`exams/en.json`). Tek başına "Saat sahibi: …" etiketi → "Host teacher: …". | yüksek |
 | Sınav saati seçilmedi hatırlatması | Exam period not selected reminder | | yüksek |
 | Sınav tarihi değişti | Exam date changed | | yüksek |
 | Yarın sınav var | Exam tomorrow | | yüksek |
@@ -344,7 +347,7 @@ Arayüz terimi kod adıyla aynı olmak zorunda değil; anahtar (`<modül>.<ekran
 | Haftalık ders programı | Weekly schedule | | yüksek |
 | Programım | My Schedule | | yüksek |
 | Program sürümü | Schedule version | | yüksek |
-| Yayınla (program) | Publish | | yüksek |
+| Yayımla (program) | Publish | | yüksek |
 | Program istisnası | Schedule exception | | yüksek |
 | Ders iptali | Lesson canceled | | yüksek |
 | Zil çizelgesi / Zil programı | Bell schedule | UI `bellSchedule`. | yüksek |
@@ -481,6 +484,9 @@ Arayüz terimi kod adıyla aynı olmak zorunda değil; anahtar (`<modül>.<ekran
 | Gönderim raporu | Delivery report | | yüksek |
 | Bildirim | Notification | | yüksek |
 | Bildirim ayarları | Notification settings | | yüksek |
+| Aciliyet (bildirim/duyuru) | Urgency | Bildirimin *okuma* önemi: kullanıcı listede neyi önce görmeli (Kritik / Uyarı / Bilgi / Başarılı → Critical / Warning / Info / Success). Kod `NotificationSeverity`; duyuruda `announcements.urgency` ("Aciliyet" / "Acil" → "Urgency" / "Urgent"). **"Priority" kullanılmaz:** kodda öncelik (`NotificationPriority`) ayrı bir *teslim* kavramıdır (sessiz saat, özet) ve henüz yoktur; ileride gelirse tr "Öncelik" → en "Priority". Okul dilinde doğal olan "acil / aciliyet"tir. | yüksek |
+| Olay anahtarı | Event key | **Teknik, çevrilmez** (§16). Kod `NotificationEventType.EventKey` (`ATT_THRESHOLD` …); kullanıcı arayüzünde görünmez, yalnız log, yönetim seed'i ve hata kodu ("Olay anahtarı boş olamaz") bağlamında geçer. Kullanıcıya gösterilecekse anahtar değil bildirim türünün adı (§15.2) gösterilir. | yüksek |
+| Cihaz token'ı | Device token | **Teknik.** Kod `UserDevice.DeviceToken` (FCM). Kullanıcı arayüzünde terim olarak geçmez; kullanıcıya dönük metinde "cihaz" / "this device" yeterlidir ("Bu cihaz push bildirimi desteklemiyor" → "This device doesn't support push notifications"). Gizli bilgi sayılır, ekranda/logda değeri gösterilmez. | yüksek |
 | Sessiz saat | Quiet hours | | yüksek |
 | Mesaj | Message | | yüksek |
 | Veli toplantısı | Parent-teacher meeting | UI `parentMeeting`. "Conference" bire bir görüşmeyi çağrıştırır; OKSİS'teki toplantı şube toplu. | orta |
@@ -522,6 +528,7 @@ Arayüz terimi kod adıyla aynı olmak zorunda değil; anahtar (`<modül>.<ekran
 | Rıza / Açık rıza | Consent / Explicit consent | | yüksek |
 | Aydınlatma metni | Privacy notice | KVKK bağlamında. | yüksek |
 | Giriş / Çıkış | Sign in / Sign out | | yüksek |
+| Hesap Girişi (giriş ekranı üst etiketi) | Account Sign-In | Anahtar `auth.login.kicker`; tr kodda "Hesap Girişi" ("Hesaba Giriş" değil — mevcut metin korunur). Başlığın üstündeki küçük etiket; Title Case (§1.4, sayfa başlığı sınıfı). Fiil olarak "Sign in", ad/etiket olarak "Sign-In" (tireli). | orta |
 | Şifre / Parola | Password | | yüksek |
 | Şifre sıfırlama | Reset password | | yüksek |
 | Hesap kilidini aç | Unlock account | İzin kodu `accounts.unlock`. | yüksek |
@@ -618,7 +625,7 @@ Yukarıdaki bölümlerde geçmeyenler:
 |---|---|---|
 | Yoklama düzeltme talebi | Attendance correction request | yüksek |
 | Yoklama yeniden açma talebi | Attendance reopen request | yüksek |
-| Sınav takvimi yayınlandı | Exam schedule published | yüksek |
+| Sınav takvimi yayımlandı | Exam schedule published | yüksek |
 | Sınav için ders saati isteği | Period request for an exam | orta |
 | Saat isteği sonuçlandı | Period request answered | orta |
 | Sınav planına görüş bırakıldı | Comment added to exam plan | yüksek |
@@ -626,14 +633,14 @@ Yukarıdaki bölümlerde geçmeyenler:
 | Taksit hatırlatması | Installment reminder | yüksek |
 | Ödeme alındı | Payment received | yüksek |
 | Yeni duyuru | New announcement | yüksek |
-| Kulüp etkinliği yayınlandı / iptal edildi | Club activity published / canceled | yüksek |
-| Kulüp duyurusu yayınlandı | Club announcement published | yüksek |
+| Kulüp etkinliği yayımlandı / iptal edildi | Club activity published / canceled | yüksek |
+| Kulüp duyurusu yayımlandı | Club announcement published | yüksek |
 | Kulüp tercih dönemi açıldı / kapandı | Club preference period opened / closed | yüksek |
 | Kulüp tercihi hatırlatması | Club preference reminder | yüksek |
 | Kulüp yerleştirme sonucu | Club placement result | yüksek |
 | Kulüp yerleştirmesi tamamlanmadı | Club placement: not placed | orta |
-| Yemek menüsü yayınlandı / değişti | Meal menu published / changed | yüksek |
-| Veli toplantısı yayınlandı / değişti / iptal edildi | Parent-teacher meeting published / changed / canceled | yüksek |
+| Yemek menüsü yayımlandı / değişti | Meal menu published / changed | yüksek |
+| Veli toplantısı yayımlandı / değişti / iptal edildi | Parent-teacher meeting published / changed / canceled | yüksek |
 | Bildirim grupları: Devamsızlık, Akademik, Ödeme, Duyuru, Ödev, Kulüp, Yemekhane, Veli Toplantısı | Attendance, Academics, Payments, Announcements, Homework, Clubs, Cafeteria, Parent-Teacher Meetings | yüksek |
 
 ### 15.3 Sistem ayarı etiketleri (seed `SystemSettingSeedData`)
@@ -663,14 +670,14 @@ Yukarıdaki bölümlerde geçmeyenler:
 
 ### 15.5 İzin (yetki) açıklamaları — fiil sözlüğü
 
-İzin seed'indeki ~120 açıklama bu fiil eşlemesiyle çevrilir: görüntüle → View; düzenle → Edit; güncelle → Update; ekle / oluştur → Add / Create; sil → Delete; yönet → Manage; yayınla → Publish; geri çek → Withdraw; onayla / reddet → Approve / Reject; ata → Assign; dışa aktar → Export; Excel'e aktar → Export to Excel; Excel'den aktar → Import from Excel; arşivle → Archive; kilitle → Lock; yükle (dosya) → Upload; indir → Download. Teknik parantezler ("ABAC broad scope", "legacy", "SuperAdmin-only") ya kaldırılır ya da olduğu gibi kalır; çevrilmez. Kullanımdan kalkmış (eski) yetkilerin açıklamasının sonuna tr'de " (eski)", en'de " (deprecated)" eki gelir ("legacy" parantezinin sabit karşılığı).
+İzin seed'indeki ~120 açıklama bu fiil eşlemesiyle çevrilir: görüntüle → View; düzenle → Edit; güncelle → Update; ekle / oluştur → Add / Create; sil → Delete; yönet → Manage; yayımla → Publish; geri çek → Withdraw; onayla / reddet → Approve / Reject; ata → Assign; dışa aktar → Export; Excel'e aktar → Export to Excel; Excel'den aktar → Import from Excel; arşivle → Archive; kilitle → Lock; yükle (dosya) → Upload; indir → Download. Teknik parantezler ("ABAC broad scope", "legacy", "SuperAdmin-only") ya kaldırılır ya da olduğu gibi kalır; çevrilmez. Kullanımdan kalkmış (eski) yetkilerin açıklamasının sonuna tr'de " (eski)", en'de " (deprecated)" eki gelir ("legacy" parantezinin sabit karşılığı).
 
 ### 15.6 Ortak durumlar ve eylemler
 
 | Türkçe | İngilizce | Güven |
 |---|---|---|
 | Taslak | Draft | yüksek |
-| Yayında / Yayınlandı | Published | yüksek |
+| Yayında / Yayımlandı | Published | yüksek |
 | Aktif / Pasif | Active / Inactive | yüksek |
 | Arşiv / Arşivlendi | Archived | yüksek |
 | Bekliyor / Onaylandı / Reddedildi | Pending / Approved / Rejected | yüksek |
