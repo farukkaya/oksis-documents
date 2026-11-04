@@ -68,7 +68,7 @@ silinmez, yoklamayı yine Tarih öğretmeni alır.
 Bu modül yeni bir üst düzey yüzey. `web/skeleton.jsx :: Page()` Türkçe menü
 etiketine göre dallanıyor. Önerim: yönetici menüsünde **"Sınav Takvimi"**, ders
 programının hemen altında; öğretmen menüsünde aynı ad. Mobilde öğrenci/veli için
-mevcut Notlar sekmesindeki görünüm seçicisine bağlanır (aşağıda İş 8).
+mevcut Notlar sekmesindeki görünüm seçicisine bağlanır (aşağıda İş 8). **Geçersiz (2026-11-04):** bu bağlama artık `ExamScheduleScreen` ("Daha fazla → Okul"); Notlar sekmesi seçicisi kalktı.
 **Menü kalemi eklemeden ve sekme sayısını artırmadan önce sor.** `[S-0]`
 
 ---
@@ -202,6 +202,22 @@ Bu faz tek başına kelebek uygulamayan okulu tamamen karşılar. Önce bunu bit
   değişmişse etikette küçük "güncellendi" işareti).
 
 ## İş 8 · Öğrenci ve veli sınav takvimi (mobil) — MEVCUT EKRANIN GENİŞLETİLMESİ
+
+### 2026-11-04 Faruk onayı (T7) — bu bölümün yerini alır
+
+- **Sıkı liste:** gün başına tek kart, sınav başına tek satır (ders · saat / sınav türü · N. ders · süre). Satıra dokununca standart Sheet ile ayrıntı açılır (tarih, ders saati, saat aralığı, süre, derslik + sıra, öğretmen).
+- **Bağlam:** mavi bağlam şeridi yok. Kişi kartı öğrenci ve öğretmende yok; velide yalnız kimlik + seçili çocuk adı/şubesi, çocuk değiştirme düğmesi yok.
+- **Derslik ve sıra** yalnız kelebek düzeninde gösterilir (öğrenci kendi sınıfında değilse).
+- **Rozetler yalnız varsa:** Güncellendi, Ortak sınav, Mazeret. Göreli rozet: Bugün/Yarın dolu, 2–7 gün "N gün sonra", ötesinde yok.
+- **Seçici:** altta Yaklaşan / Geçmiş (Toplantılarım kalıbı); geçmişte not işareti yok.
+- **Öğretmen "Sınav Görevlerim":** aynı yapı; gözetmenlik ayrı satır türü ("Gözetmen · derslik"), saat yerine "N. ders".
+- **İdareci** kapsam dışı; ayrı iş (T9, sınav izleme panosu).
+- **Terimler:** 1. Sınav, Derslik, Sıra, Gözetmen, 2. ders (Yazılı/Salon kullanılmaz).
+- **Maket:** https://claude.ai/artifact/CkPa8cxahoq92QjSGAwV6X . Görüş kaynakları: eğitim uzmanı, paydaş paneli, tasarım envanteri.
+- **Kodla çelişen eski bilgiler (aşağıda işaretli):** "GradeExamScheduleScreen / Notlar sekmesi görünüm seçicisi" artık `ExamScheduleScreen` ("Daha fazla → Okul"); `startTime` / `durationMinutes` / `classroomName` artık dolu.
+
+#### Geçersiz (2026-11-04) — eski metin, yalnız geçmiş kaydı (GradeExamScheduleScreen / Notlar sekmesi seçicisi ve "kaynağı yoktu" ifadeleri koda aykırı)
+
 
 **Yeniden tasarlama.** `mobile/grade-exam-schedule.jsx :: GradeExamScheduleScreen`
 zaten var ve porta girdi (Notlar sekmesindeki görünüm seçicisi). O ekranın üç
