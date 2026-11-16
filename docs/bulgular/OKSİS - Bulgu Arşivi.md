@@ -11407,6 +11407,11 @@ değişirse sabah dersleri — saati geçmiş, hatırlatması gitmiş, alınmam�
 
 ✅ **2026-10-02 · sahada ölçüldü, kapandı:** `Y-07` ile zil artık okul günü son ders bitene kadar kaydedilemiyor (08:56'da 409), dolayısıyla "bugünün kapanmış dersleri yeniden açılıyor" senaryosu gün içinde oluşamıyor. 15:37'de son dersten sonra aynı içerikli zil kaydı kabul edildi (204): bugünün 88 tamamlanmış oturumuna dokunulmadı, yalnız gelecek günlerin bekleyen oturumları (14–20 Ekim, 436) silindi; `NotTaken`/`Open` hiç silinmedi. Gece 1 Ekim kapanışından sonra 30 Eylül'ün yeniden açılmış 87 oturumu "Alınmadı"ya döndü. Aynı içerikte de silme yapılması ayrı madde: `TB-265`.
 
+⚖️ **2026-11-16 · istisna (Faruk onayı):** Merkez platformdan resmî tatil (master `OfficialHoliday`) eklenir ya da güncellenirse, tatilin kapsadığı günlerdeki `Pending` oturumlar **tüm okullarda** silinir; ders başlamış olsa bile. Silme yalnız bugünden geriye 7 gün ile bugünden ileriye 366 gün arasındaki günleri kapsar (okulun yerel günü). Yöntem: `PendingSessionPurge.RemovePendingForCentralHolidayAsync`.
+- **Gerekçe:** Tatil günü okul günü sayılmaz (`SchoolCalendarService.IsSchoolDayAsync`); bu yüzden silinen oturum yeniden üretilmez ve yinelenen hatırlatma riski oluşmaz.
+- **Dokunulmaz:** `Completed`, `Open`, `NotTaken` ve `Cancelled` durumundaki oturumlar ile kulüp oturumları.
+- **Uygulandığı yer:** `oksis-api` dev `17f99aa8` (resmî tatil yönetimi). **Onay:** Faruk, 2026-11-16.
+
 ## 76. Devamsızlık gün hesabı — öğrenci ve veli pencereleri (2026-10-02) ✅
 
 > 2 Ekim'de öğrenci ve veli pencerelerinden yapılan ölçümde açılan üç madde kullanıcı kararlarıyla (payda programdan, gün kapanınca, rapor önceliği,
