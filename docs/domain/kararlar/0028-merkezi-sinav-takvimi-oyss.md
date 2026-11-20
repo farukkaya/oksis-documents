@@ -89,7 +89,7 @@ Plan: https://claude.ai/artifact/WYs7fopue7kdNvZEXQPcUk. Faruk 2026-10-25'te on 
 | No | Konu | Karar |
 |---|---|---|
 | M1 | Yoklama bağı | İsteğe bağlıdır (`Exams:Makeup:RequireAttendanceLink`, öntanım kapalı). Bağ yoksa gerekçe kategorisi zorunludur. Onaylı bir devamsızlık mazereti sınav gününü kapsıyorsa talep kendiliğinden kabul edilir; gerekçe Yoklama'da kalır, `MakeupExam` yalnız kimliği tutar. |
-| M2 | Gerekçe | Kategori (Sağlık / Aile / Resmî görev / Diğer) ve "belge kâğıtta görüldü" işareti (isteğe bağlı). Belge yüklenmez. Sağlık kategorisinde serbest not yazılamaz; diğerlerinde not 15–300 karakterdir. |
+| M2 | Gerekçe | Kategori (Sağlık / Aile / Okul izinli etkinlik / Diğer) ve "belge kâğıtta görüldü" işareti (isteğe bağlı). Belge yüklenmez. Sağlık kategorisinde serbest not yazılamaz; diğerlerinde not 15–300 karakterdir. **2026-11-21'de güncellendi:** kategori artık yalnız yoklama mazereti olmayan "Elle hak ver" kaydında istenir; "Resmî görev" etiketi "Okul izinli etkinlik" oldu (bkz. "Tek karar"). |
 | M3 | Öğretmenin gördüğü | Ders öğretmeni gerekçe, kategori ve not görmez. Gerekçe yalnız `exams.makeup.manage` ile `attendance.manage` birlikteyken görünür; SuperAdmin hiçbir durumda görmez. Yetki yokken hak sahibi listesinde "izinli" ile "raporlu" tek bir nötr koda iner. |
 | M4 | Hak sahibi | Sınav saatinde özürsüz devamsız, izinli ya da raporlu olan öğrenci aday olarak listelenir; kararı idare verir. Aday kalıcı durum değildir, okuma anında yoklamadan türetilir. |
 | M5 | Mazeret notu | Öğrencinin mazeret sınavı "girdi" işaretliyse, Notlar'daki 48 saatlik düzeltme penceresi o öğrenci × o sınav için dönem sonuna kadar açılır (`IMakeupMarkGate`). Denetim izinde "mazeret sınavı notunu girdi" yazar. |
@@ -100,6 +100,24 @@ Plan: https://claude.ai/artifact/WYs7fopue7kdNvZEXQPcUk. Faruk 2026-10-25'te on 
 | M10 | Öğretmen mobili | Mazeret oturumları yalnız öğrenci sayısıyla görünür, öğrenci adı yoktur. |
 | M11 | Push sızıntısı | Yoklama push'u artık öğrenci adı, şube ve durum taşımaz. Serbest gerekçe ya da not taşıyan bütün türlerde push gövdesi geneldir; ayrıntı uygulama içinde kalır. |
 | M12 | Saklama | Serbest metin gerekçe (not, karar notu, iptal gerekçesi) terminal durumdan 180 gün sonra temizlenir (`Exams:Makeup:ReasonRetentionDays`). Kilitli pencerede bayat kalan açık kayıtlar da aynı süreyle temizlenir. Süre taslaktır, hukuk teyidi bekler. |
+
+#### Tek karar (2026-11-21, Faruk onayı)
+
+Plan: `docs/gecici/planlar/2026-11-21-mazeret-tek-karar.md` (iş bitince silinir). Faruk 2026-11-21'de planı onayladı. Devamsızlık mazeretinin kararı mazeret sınavının da kararıdır; ikinci bir karar adımı yoktur. M1–M12 yerinde kalır; M2 aşağıda güncellenmiştir.
+
+| No | Konu | Karar |
+|---|---|---|
+| M2 (2026-11-21'de güncellendi) | Gerekçe | Kategori yalnız yoklama mazereti olmayan "Elle hak ver" kaydında istenir. "Resmî görev" etiketi "Okul izinli etkinlik" olur; enum adı `OfficialDuty` değişmez, değişiklik yalnız metindedir. "Belge kâğıtta görüldü" isteğe bağlı kalır |
+| M13 | Tek karar | Devamsızlık mazeretinin kararı mazeret sınavının da kararıdır. Onay, mazeretin kapsadığı günlerde sınav saatinde yoklaması devamsız, izinli ya da raporlu olan öğrencinin her yerleşik sınavı için kendiliğinden kabul edilmiş kayıt açar. Ret kayıt açmaz. Karar iki ekrandan da verilebilir; tek kayıttır |
+| M14 | Tetik | Exams, Yoklama'nın onay, yoklama gönderimi ve yoklama düzeltmesi olaylarını süreç içinde dinler. Açılış idempotenttir ve tek açık kayıt kuralına uyar; uygunsuz sınav atlanır. Gece uzlaştırması kaçanları tamamlar. Geriye dönük doldurma yalnız kapanmamış dönemde ve önce kuru sayımla yapılır; eski akışta reddedilmiş sınav için yeni onay olay anında kayıt açar, doldurmada açmaz |
+| M15 | Satır durumu | Hak sahibi satırındaki "Mazeret Girilmedi / Mazeret Bildirildi / Kabul Edildi / Reddedildi" rozetleri (Title Case; "Hak doğdu" yerine "Mazeret Girilmedi", ui e2b074dc) okuma anında türetilir. Kalıcı yeni durum yoktur. Applied yeni akışta doğmaz, eski satırlar için kalır |
+| M16 | Dayanak kalkarsa | Sistemce açılmış, henüz planlanmamış kayıt iptal edilir. Planlı kayda dokunulmaz, müdür uyarılır. Elle kabul edilmiş kayda sistem dokunmaz. Mazeret onayını geri alma bu işin kapsamı dışındadır; yoklama kayıtlarını da geri çevirmesi gereken ayrı bir Yoklama işidir |
+| M17 | Veli adına kayıt | "Veli adına kaydet" devamsızlık mazeretine yazar: kâğıt dilekçe ya da telefonla gelen mazeret Yoklama'ya kanal ve dilekçe tarihiyle yazılır ve doğrudan onaylıdır. Devamsızlık mazereti olmayan istisna için ⋮ menüde kategoriyle "Elle hak ver" kalır |
+| M18 | Tür | Kaçırılan sınav mazeret haftasındaysa ya da mazeret, mazeret haftasının sonunu aşıyorsa kayıt ek sınav (`TeacherCatchUp`) olarak açılır. Diğer durumlarda okulun mazeret haftası (`SchoolWeek`) |
+| M19 | Bildirim | Onayda veliye tek bildirim gider (mazeret kararı); sınav başına kabul bildirimi gitmez. Tarih belli olunca planlama bildirimi gider |
+| M20 | Yetki | Karar `attendance.manage` ile verilir. Bu izni alan her rol `exams.makeup.manage` de alır (bekçi test). Öğretmen karar vermez; kabul edileni gerekçesiz görür (M3 korunur) |
+
+**Mevzuat dayanağı.** Ortaokul: İlköğretim Kurumları Yönetmeliği md.23; lise: Ortaöğretim Kurumları Yönetmeliği md.48 ve 36/7. Kapalı bir mazeret listesi yoktur; kabul kararı okul yönetimindedir.
 
 **Kural kodları** ([[0018-sinav-kurallari-denetleyicide]] eki, mimar onayı bekler):
 
