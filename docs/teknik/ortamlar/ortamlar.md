@@ -31,13 +31,16 @@
 |---|---|---|---|
 | `ConnectionStrings:DefaultConnection` | `localhost,1433`, DB `oksis` | `localhost,1433` (docker), DB `oksis_dev` | `(localdb)\MSSQLLocalDB`, DB `oksis_dev` |
 | `ConnectionStrings:Redis` | `localhost:6379` | `localhost:6379` | boş (in-memory alternatifler) |
-| `Hangfire:Enabled` | `false` | `true` | tanımsız (taban → `false`) |
+| `Hangfire:Enabled` | `false` | `true` | `false` (Azure SQL ücretsiz kotası: Hangfire sunucusu DB'yi sürekli uyanık tutar) |
+| `InProcessJobs:Enabled` / `InProcessJobs:Jobs` | tanımsız (kapalı) | tanımsız (kapalı) | `true` / `["CloseDailySessions"]`: Hangfire yerine süreç içi zamanlayıcı |
 | JWT imzalama | `Jwt:PublicKeyPath` tanımlı (**kod okumuyor**) | `Jwt:SecretKey` (simetrik) | `Jwt:SecretKey` (simetrik) |
 | Access token ömrü | Tanımlanan ad kod tarafından okunmuyor. Fiilen 15 dk. | aynı | aynı |
 | `Cors:AllowedOrigins` | 2 prod origin (§4) | `localhost:5173`, `localhost:3000`, `localhost:8081`, `127.0.0.1:8081` | `localhost:5173`, `localhost:3000`, `localhost:8081` |
 | `App:BaseUrl` | `https://app.oksis.net` | `http://localhost:3000` | tanımsız |
 | `Storage:*` | tanımsız | `S3Compatible`, `http://localhost:3900` (Garage) | tanımsız |
 | `ClamAv:*` | tanımsız | `localhost:3310`, etkin | tanımsız |
+
+**Test'te zamanlanmış işler (2026-12-22):** Test'te Hangfire kapalıdır; Hangfire sunucusu saniyeler düzeyinde DB'yi yokladığı için Azure SQL serverless ücretsiz kotası (kota dolunca `AutoPause`, DB ay sonuna kadar durur) birkaç günde biterdi. Yerine `InProcessJobScheduler` (süreç içi `BackgroundService`) yalnız `InProcessJobs:Jobs` listesindeki günlük işleri çalıştırır. Şimdilik tek iş gün kapanışıdır (`CloseDailySessionsJob`, Pending → NotTaken, son 7 gün): hafta içi 21:45 Europe/Istanbul. Beklerken DB'ye dokunmaz, hafta sonu DB'ye gitmeden atlanır. Hangfire açık bir ortamda zamanlayıcı uyarı loglayıp hiç iş çalıştırmaz (çift çalışma yok). Bilinen sınırlar: telafi Cumartesi'sinin kapanışı Pazartesi süpürmesiyle yapılır ama o günün veli özeti gönderilmez; 21:45'e denk gelen yeniden başlatmada o günün veli özeti kaybolur. Dakikalık işler (planlanmış duyuru, yoklama hatırlatması, veli toplantısı) test'te çalışmaz. Prod'da Hangfire açık olmalıdır.
 | `Email:Smtp:*` | Harici SMTP, port 587, STARTTLS | `localhost:1025` (Mailpit) | `localhost:1025` |
 | `Firebase:*` | anahtarlar tanımlı, değerler boş | tanımsız | tanımsız |
 | `Elasticsearch:Url` | `http://localhost:9200` (sink bağlı değil) | tanımsız | tanımsız |
