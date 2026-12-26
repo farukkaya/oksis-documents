@@ -52,7 +52,7 @@ JWT ayar adı uyuşmazlığının ayrıntısı: [[api-sozlesmesi]] §6.5.
 
 - `/openapi/v1.json` ve `/scalar`.
 - `/hangfire` paneli (yalnız localhost).
-- `DevDataSeeder` (dev okulları ve kadrosu).
+- `DevDataSeeder` (dev okulları ve kadrosu); ayrıca `DevData:Enabled=true` gerekir, varsayılan kapalıdır.
 
 **Development dışında:**
 
@@ -61,6 +61,7 @@ JWT ayar adı uyuşmazlığının ayrıntısı: [[api-sozlesmesi]] §6.5.
 **Her ortamda:**
 
 - `LocationSeeder` çalışır (bkz. [[seed-runbook]]).
+- Okul yokken gereken MEB kataloğu `20261226215636_CoreCatalog` migration'ı ile gelir. Bu migration geri alınmaz; geri dönüş yedekten yapılır.
 - Otomatik migration **yoktur**. Prod'a şema, `dotnet ef migrations script … --idempotent` ile üretilen SQL uygulanarak gelir.
 
 `Test` ortamını hangi süreç kullanıyor? Test kodunda `UseEnvironment("Test")` bulunamadı. {{TBD}}

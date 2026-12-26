@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|
 | 1 | **Master veri** (roller, yetkiler, sınıf seviyeleri, dersler, sınav türleri, not ölçekleri, resmî tatiller, bildirim türleri, KVKK onay paketleri, sistem ayarları…) | EF Core `HasData` → migration | Hepsi | `dotnet ef database update` ya da migration SQL'i uygulanınca | Evet (migration) |
 | 2 | **Lokasyon** (ülke, il, ilçe, mahalle) | `LocationSeeder` + gömülü CSV | **Hepsi, prod dahil** | Her uygulama başlangıcında | Evet (var olan Id atlanır) |
-| 3 | **Dev verisi** (okullar, okul ayarları, kadro, şubeler, zil çizelgesi, görevlendirmeler) | `DevDataSeeder` → `IdentityDevSeeder`, `ClassRoomDevSeeder`, `TimetableDevSeeder` | **Yalnız Development** | Her uygulama başlangıcında | Evet |
+| 3 | **Dev verisi** (okullar, okul ayarları, kadro, şubeler, zil çizelgesi, görevlendirmeler) | `DevDataSeeder` → `IdentityDevSeeder`, `ClassRoomDevSeeder`, `TimetableDevSeeder` | **Yalnız Development ve `DevData:Enabled=true`** (varsayılan kapalı) | Koşul sağlanıyorsa her uygulama başlangıcında | Evet |
 | 4 | Depolama ön koşulu (Garage layout + dev anahtarı) | `scripts/init-garage.sh` | Yerel | İlk kurulumda bir kez | Evet |
 | — | `infra/scripts/seed_schools.sql` | Elle SQL | — | **Çalıştırmayın** (§5) | — |
 
@@ -31,9 +31,11 @@
 - Deterministik Guid üretimi `SeedGuid.cs` ve `MasterSeedIds.cs` ile yapılır. Bu yüzden aynı veri her ortamda aynı Id'yi alır.
 - **Master veri değişikliği yeni bir migration demektir.** Önce `SeedData` sınıfı düzenlenir, sonra `dotnet ef migrations add <YYYYMMDD_ad> …` çalıştırılır.
 
-## 3. Dev verisi (yalnız Development)
+- **MEB kataloğu:** Okul yokken de gereken eğitim programı, ders, branş ve bağları `20261226215636_CoreCatalog` migration'ı ile gelir. Bu migration **geri alınmaz**; geri dönüş yedekten yapılır.
 
-`Program.cs` → `app.Environment.IsDevelopment()` koşuluyla `DevDataSeeder.SeedAsync()` çağrılır.
+## 3. Dev verisi (yalnız Development, varsayılan kapalı)
+
+`Program.cs`, `DevDataSeeder.SeedAsync()` metodunu yalnız `app.Environment.IsDevelopment()` **ve** `DevData:Enabled=true` ise çağırır. Ayar `appsettings.Development.json` içinde `false` durur; demo okul isteyen açar (örnek: `DevData__Enabled=true` ortam değişkeni).
 
 | Adım | Ne yapar |
 |---|---|
@@ -176,8 +178,8 @@ Tek geçerli dev verisi yolu §3'teki C# seeder'lardır. `identity-dev-seed.sql`
 1. `docker compose up -d` → servisler healthy olana kadar beklenir.
 2. `./scripts/init-garage.sh` (yalnız ilk kez).
 3. `dotnet ef database update --project src/Oksis.Infrastructure --startup-project src/Oksis.Api` → şema ve **master veri**.
-4. `dotnet run --project src/Oksis.Api` (Development). Başlangıç sırası: Hangfire periyodik işleri → **LocationSeeder** → **DevDataSeeder** (okullar → kadro → şubeler → zil/görevlendirme).
-5. §4.4 doğrulaması ve dev hesabıyla giriş.
+4. `dotnet run --project src/Oksis.Api` (Development). Başlangıç sırası: Hangfire periyodik işleri → **LocationSeeder** → (yalnız `DevData:Enabled=true` ise) **DevDataSeeder** (okullar → kadro → şubeler → zil/görevlendirme).
+5. §4.4 doğrulaması ve giriş. Dev okul hesapları yalnız `DevData:Enabled=true` ile oluşur.
 
 ### 6.2 Yeni sunucu / paylaşılan ortam
 
@@ -188,7 +190,7 @@ Tek geçerli dev verisi yolu §3'teki C# seeder'lardır. `identity-dev-seed.sql`
      --project src/Oksis.Infrastructure --startup-project src/Oksis.Api
    ```
 
-2. Uygulama başlatılır. `LocationSeeder` otomatik çalışır. `DevDataSeeder` Development dışında **çalışmaz**.
+2. Uygulama başlatılır. `LocationSeeder` otomatik çalışır. `DevDataSeeder` Development dışında **çalışmaz** (Development'ta da yalnız `DevData:Enabled=true` ise çalışır).
 3. İlk okulun (tenant), SuperAdmin hesabının ve okul yöneticisinin nasıl oluşturulacağı kodda tanımlı bir runbook olarak yok: {{TBD}}.
 
 ### 6.3 Yeni migration geldiğinde (yerel)

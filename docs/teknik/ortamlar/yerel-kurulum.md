@@ -73,7 +73,7 @@ dotnet run --project src/Oksis.Api
 - Başlangıçta sırasıyla şunlar olur:
   1. Hangfire etkinse (Development'ta etkin) periyodik işler kaydedilir.
   2. `LocationSeeder` çalışır.
-  3. `DevDataSeeder` dev okullarını ve kadrosunu yazar (bkz. [[seed-runbook]]).
+  3. Yalnız `DevData:Enabled=true` ise `DevDataSeeder` dev okullarını ve kadrosunu yazar (varsayılan kapalı; bkz. [[seed-runbook]] §3). Okul yokken gereken MEB kataloğu `20261226215636_CoreCatalog` migration'ı ile gelir; bu migration geri alınmaz, geri dönüş yedekten yapılır.
 - Doğrulama adresleri:
 
   | Adres | Beklenen |
