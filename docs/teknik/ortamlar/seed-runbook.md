@@ -2,13 +2,14 @@
 
 > [!info] Belge bilgisi
 > **Amaç:** Veritabanına hangi başlangıç verisinin, hangi mekanizmayla, **hangi ortamda, ne zaman ve hangi sırayla** yazıldığını tanımlamak. Lokasyon verisinin güncelleme prosedürünü de kapsar.
-> **Son doğrulama:** 2026-09-13. `oksis-api` master `294ffe62`.
+> **Son doğrulama:** 2026-09-13, `oksis-api` master `294ffe62`. §1, §3 ve §6 test okulu adımları 2026-12-30'da `oksis-api` dev `fd3e6d61` ile güncellendi.
 > **Kaynak:**
 > - `oksis-api/README.md` § "Lokasyon (ülke / il / ilçe / mahalle) seed runbook" (bu belgeye taşındı).
-> - `src/Oksis.Api/Program.cs`, `src/Oksis.Infrastructure/Persistence/Seed/{LocationSeeder, DevDataSeeder, IdentityDevSeeder, ClassRoomDevSeeder, TimetableDevSeeder}.cs`, `Seed/MasterData/*`, `Seed/Data/locations/*.csv`.
+> - `src/Oksis.Api/Program.cs`, `src/Oksis.Infrastructure/Persistence/Seed/LocationSeeder.cs`, `Seed/MasterData/*`, `Seed/Data/locations/*.csv`.
+> - `tools/Oksis.DevSeed/` (yerel test okulları), `src/Oksis.Infrastructure/Platform/{PlatformAccountBootstrapper, PlatformReviewerDevSeeder}.cs`.
 > - `tools/seed-locations/Generate-LocationCsvs.ps1`, `infra/scripts/seed_schools.sql`, `scripts/init-garage.sh`.
 >   (`infra/scripts/identity-dev-seed.sql` 2026-09-16'da silindi — `TB-164`.)
-> **Gizli bilgi:** Dev hesaplarının e-posta ve parolaları yazılmaz; seeder kaynağında tanımlıdır.
+> **Gizli bilgi:** Dev hesaplarının parolaları bu belgeye yazılmaz.
 
 İlgili notlar: [[yerel-kurulum]] · [[ortamlar]] · Alan: [[Okul Yönetimi]] · [[Kimlik Doğrulama]]
 
@@ -20,7 +21,8 @@
 |---|---|---|---|---|---|
 | 1 | **Master veri** (roller, yetkiler, sınıf seviyeleri, dersler, sınav türleri, not ölçekleri, resmî tatiller, bildirim türleri, KVKK onay paketleri, sistem ayarları…) | EF Core `HasData` → migration | Hepsi | `dotnet ef database update` ya da migration SQL'i uygulanınca | Evet (migration) |
 | 2 | **Lokasyon** (ülke, il, ilçe, mahalle) | `LocationSeeder` + gömülü CSV | **Hepsi, prod dahil** | Her uygulama başlangıcında | Evet (var olan Id atlanır) |
-| 3 | **Dev verisi** (okullar, okul ayarları, kadro, şubeler, zil çizelgesi, görevlendirmeler) | `DevDataSeeder` → `IdentityDevSeeder`, `ClassRoomDevSeeder`, `TimetableDevSeeder` | **Yalnız Development ve `DevData:Enabled=true`** (varsayılan kapalı) | Koşul sağlanıyorsa her uygulama başlangıcında | Evet |
+| 3 | **Test okulları** (okul, dönem, şube, personel, öğrenci, veli, zil çizelgesi, görevlendirme, ders programı) | `tools/Oksis.DevSeed` konsol aracı | Yalnız yerel dev (`oksis_dev`) | Elle, komutla | Evet (var olan okul yeniden açılmaz) |
+| — | Platform hesapları | `PlatformAccountBootstrapper`; inceleyici hesap `PlatformReviewerDevSeeder` | Bootstrapper hepsi; inceleyici Development ve Test | Her uygulama başlangıcında | Evet (hesap varsa dokunmaz) |
 | 4 | Depolama ön koşulu (Garage layout + dev anahtarı) | `scripts/init-garage.sh` | Yerel | İlk kurulumda bir kez | Evet |
 | — | `infra/scripts/seed_schools.sql` | Elle SQL | — | **Çalıştırmayın** (§5) | — |
 
@@ -33,29 +35,56 @@
 
 - **MEB kataloğu:** Okul yokken de gereken eğitim programı, ders, branş ve bağları `20261226215636_CoreCatalog` migration'ı ile gelir. Bu migration **geri alınmaz**; geri dönüş yedekten yapılır.
 
-## 3. Dev verisi (yalnız Development, varsayılan kapalı)
+## 3. Test okulları (yalnız yerel dev)
 
-`Program.cs`, `DevDataSeeder.SeedAsync()` metodunu yalnız `app.Environment.IsDevelopment()` **ve** `DevData:Enabled=true` ise çağırır. Ayar `appsettings.Development.json` içinde `false` durur; demo okul isteyen açar (örnek: `DevData__Enabled=true` ortam değişkeni).
+API açılışta okul verisi **yazmaz**. Yerel test okulları `oksis-api/tools/Oksis.DevSeed/` konsol aracıyla kurulur. Araç ürün komutlarını süreç içinde çalıştırır.
 
-| Adım | Ne yapar |
+```bash
+cd ~/Repositories/oksis/oksis-api
+# kuru koşu (varsayılan), veritabanına yazmaz
+ASPNETCORE_ENVIRONMENT=Development dotnet run --project tools/Oksis.DevSeed -- --plan --ortam dev
+# yazar; tek okul için --okul KOD (virgülle birden çok), tümü için --okul verilmez
+ASPNETCORE_ENVIRONMENT=Development dotnet run --project tools/Oksis.DevSeed -- --uygula --okul KOD --hesap tumu --ortam dev --onaylandi
+```
+
+| Seçenek | Anlamı |
 |---|---|
-| `DevDataSeeder` | 4 dev okulunu ve her birinin `school_settings` kaydını **ADO.NET ile** yazar (tenant filtresini aşmak için), `IF NOT EXISTS` ile |
-| `IdentityDevSeeder` | Her okul için Account/Person kadrosu (müdür, müdür yardımcısı, öğretmenler, öğrenciler, veliler, hem öğretmen hem veli olan çift profilli kişiler). EF Core üzerinden, tenant context okul başına sabitlenerek yazılır. **O okulda zaten hesap varsa okul atlanır.** |
-| `ClassRoomDevSeeder` | Aktif sezona şube açar ve öğrencileri şubelere atar. Sınıf kademesi tanımsız okulu atlar. |
-| `TimetableDevSeeder` | Zil çizelgesi ve öğretmen görevlendirmeleri (Ders Programı editörünün ön verisi) |
+| `--hesap orneklem\|tumu` | Varsayılan `orneklem`: her şubenin ilk 3 öğrencisi ve velileri parolalı |
+| `--programi-yenile` | `--uygula` ile; görevlendirmeyle uyuşmayan yayımlı programı yeni sürüm olarak yayımlar |
+| `--tckn` | Uydurma, algoritmaca geçerli TC kimlik numarası üretir (varsayılan boş) |
 
-Dev okulları:
+**Ön koşullar (`--uygula`):**
 
-| Okul | Kod | Not |
-|---|---|---|
-| OKSİS Dev Okulu | `DEV-OKUL` | Sabit Id `97b8675e-52a0-4af1-af3c-8cca57df51d1`. Tarihî DEV okulu. |
-| Atatürk Anadolu Lisesi | `ATA-AL` | Tam yapı |
-| Cumhuriyet İlkokulu | `CUM-IO` | Tam yapı |
-| OKSİS Test Lisesi | `TST-AL` | **Yapısı boş okul.** Kadro ve yürürlükteki sezon seed'lenir. Kademe, şube, zil çizelgesi ve görevlendirme seed'lenmez; kurulum sihirbazı ve ayar ekranlarını gerçekten boş bir okulda ölçmek içindir. |
+- Migration'lar uygulanmış `oksis_dev`; sunucu yerel olmalı.
+- Redis ayakta.
+- Platform hesabı. `OKSIS_DEVSEED_PLATFORM_EMAIL` / `_PASSWORD` verilmezse dev'de `PlatformBootstrap` ayarı kullanılır.
+- Okulun programı için platformdan **yayımlanmış müfredat çizelgesi**.
 
-- **Giriş hesapları:** e-posta kalıbı ve ortak dev parolası `IdentityDevSeeder.cs` içinde tanımlıdır. Bu belgeye yazılmaz.
-- Dev verisini baştan üretmek için tanımlı bir "sıfırla" komutu yok. `IdentityDevSeeder` hesabı olan okulu atladığı için mevcut okulun kadrosu yeniden yazılmaz.
-  - Seçenek: `docker compose down -v` ile volume'ları silmek. **Tüm yerel veriyi siler** (SQL, Redis, Garage, ClamAV imzaları). Ardından §6.1 sırası uygulanır.
+**Güvenlik:** Production'da ve uzak sunucuda çalışmayı reddeder. `--ortam test` yalnız kuru koşudur.
+
+**Okullar** (`tools/Oksis.DevSeed/Manifest/okullar.json`):
+
+| Kod | Okul |
+|---|---|
+| `KZS-IO` | Özel Kuzeyışık Koleji Sahil Kampüsü İlkokulu |
+| `KZM-IO` | Özel Kuzeyışık Koleji Merkez Kampüsü İlkokulu |
+| `LVB-IO` | Özel Lavanta Bahçesi İlkokulu |
+| `KZS-OO` | Özel Kuzeyışık Koleji Sahil Kampüsü Ortaokulu |
+| `SDV-IHO` | Özel Sedefli Vakfı İmam Hatip Ortaokulu |
+| `KZM-OO` | Özel Kuzeyışık Koleji Merkez Kampüsü Ortaokulu |
+| `YTP-FL` | Özel Yıldıztepe Fen Lisesi |
+| `SDV-AIHL` | Özel Sedefli Vakfı Anadolu İmam Hatip Lisesi |
+| `KLK-SBL` | Özel Kalemkent Sosyal Bilimler Lisesi |
+| `KZM-AL` | Özel Kuzeyışık Koleji Merkez Kampüsü Anadolu Lisesi |
+| `ADP-K12` | Özel Ardıçpınar Koleji (ilkokul, ortaokul, lise) |
+
+**Özel MaviHayat Anadolu Lisesi** bu aracın listesinde yoktur. Eski okul verisinden anonimleştirilerek tek seferlik taşındı; DevSeed onu yeniden kuramaz.
+
+**Giriş hesapları:**
+
+- Müdür `mudur@<kod küçük harf>.test`, müdür yardımcısı `mudur.yardimcisi<n>@<kod küçük harf>.test`. Diğerleri aynı alan adında addan üretilir.
+- Ortak dev parolası `tools/Oksis.DevSeed/Safety/PasswordPolicy.cs` içindedir. Başka parola için `--parola-dosyasi` (depo dışı dosya).
+- Elle yazmak yerine giriş ekranındaki **DEV hızlı giriş** kutusundan okul, rol ve kullanıcı seçilir.
 
 ## 4. Lokasyon verisi
 
@@ -165,10 +194,10 @@ curl -H "Authorization: Bearer $TOKEN" \
 
 | Dosya | Durum (2026-09-13, `OksisDbContextModelSnapshot` ile karşılaştırıldı) |
 |---|---|
-| ~~`infra/scripts/identity-dev-seed.sql`~~ | **2026-09-16'da SİLİNDİ** (`TB-164`, commit bekliyor). Var olmayan `users` tablosuna okul-bağlı bir süper yönetici yazıyordu; kimlik `identity.accounts` ve `identity.persons` tablolarında. Aynı turda `Program.cs` ve `DependencyInjection.cs` yorumları `IdentityDevSeeder`'ın gerçek kadrosuna göre düzeltildi: okul başına müdür + müdür yardımcısı, 15 öğretmen (5'i aynı zamanda veli), 60 öğrenci, 50 veli; süper yönetici ya da platform hesabı **seed edilmez**. |
-| `infra/scripts/seed_schools.sql` | `schools` ve `school_settings` tablolarına şema öneki olmadan yazıyor (güncel şema `school`). Kullandığı `school_settings` kolonlarının bir kısmı modelde yok (örnek `tax_number`, `address_city`, `theme_primary_color`, `school_type`, `timezone`). Okul Id'leri `DevDataSeeder`'daki okullarla eşleşmiyor. |
+| ~~`infra/scripts/identity-dev-seed.sql`~~ | **2026-09-16'da SİLİNDİ** (`TB-164`). Var olmayan `users` tablosuna okul-bağlı bir süper yönetici yazıyordu; kimlik `identity.accounts` ve `identity.persons` tablolarında. |
+| `infra/scripts/seed_schools.sql` | `schools` ve `school_settings` tablolarına şema öneki olmadan yazıyor (güncel şema `school`). Kullandığı `school_settings` kolonlarının bir kısmı modelde yok (örnek `tax_number`, `address_city`, `theme_primary_color`, `school_type`, `timezone`). Yazdığı okullar güncel test okullarıyla ilgisizdir. |
 
-Tek geçerli dev verisi yolu §3'teki C# seeder'lardır. `identity-dev-seed.sql` silindi (`TB-164`);
+Tek geçerli test okulu yolu §3'teki DevSeed aracıdır. `identity-dev-seed.sql` silindi (`TB-164`);
 `seed_schools.sql`'in silinmesi ya da güncellenmesi: {{TBD}}.
 
 ## 6. Çalıştırma sırası
@@ -178,8 +207,10 @@ Tek geçerli dev verisi yolu §3'teki C# seeder'lardır. `identity-dev-seed.sql`
 1. `docker compose up -d` → servisler healthy olana kadar beklenir.
 2. `./scripts/init-garage.sh` (yalnız ilk kez).
 3. `dotnet ef database update --project src/Oksis.Infrastructure --startup-project src/Oksis.Api` → şema ve **master veri**.
-4. `dotnet run --project src/Oksis.Api` (Development). Başlangıç sırası: Hangfire periyodik işleri → **LocationSeeder** → (yalnız `DevData:Enabled=true` ise) **DevDataSeeder** (okullar → kadro → şubeler → zil/görevlendirme).
-5. §4.4 doğrulaması ve giriş. Dev okul hesapları yalnız `DevData:Enabled=true` ile oluşur.
+4. `dotnet run --project src/Oksis.Api` (Development). Başlangıç sırası: Hangfire periyodik işleri → **LocationSeeder** → platform hesabı → inceleyici hesap.
+5. Platform hesabıyla girip test okullarının programlarına ait müfredat çizelgeleri içe aktarılır ve yayımlanır.
+6. DevSeed: önce `--plan`, sonra `--uygula` (§3).
+7. §4.4 doğrulaması ve giriş.
 
 ### 6.2 Yeni sunucu / paylaşılan ortam
 
@@ -190,10 +221,10 @@ Tek geçerli dev verisi yolu §3'teki C# seeder'lardır. `identity-dev-seed.sql`
      --project src/Oksis.Infrastructure --startup-project src/Oksis.Api
    ```
 
-2. Uygulama başlatılır. `LocationSeeder` otomatik çalışır. `DevDataSeeder` Development dışında **çalışmaz** (Development'ta da yalnız `DevData:Enabled=true` ise çalışır).
+2. Uygulama başlatılır. `LocationSeeder` ve platform hesabı adımı otomatik çalışır. Okul verisi yazılmaz; DevSeed bu ortamlara yazmaz.
 3. İlk okulun (tenant), SuperAdmin hesabının ve okul yöneticisinin nasıl oluşturulacağı kodda tanımlı bir runbook olarak yok: {{TBD}}.
 
 ### 6.3 Yeni migration geldiğinde (yerel)
 
 1. `dotnet ef database update …`
-2. API yeniden başlatılır. Seeder'lar idempotenttir, yeni eksikleri tamamlar.
+2. API yeniden başlatılır. `LocationSeeder` idempotenttir, yeni eksikleri tamamlar.

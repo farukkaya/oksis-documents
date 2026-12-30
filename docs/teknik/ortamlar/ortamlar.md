@@ -52,7 +52,7 @@ JWT ayar adı uyuşmazlığının ayrıntısı: [[api-sozlesmesi]] §6.5.
 
 - `/openapi/v1.json` ve `/scalar`.
 - `/hangfire` paneli (yalnız localhost).
-- `DevDataSeeder` (dev okulları ve kadrosu); ayrıca `DevData:Enabled=true` gerekir, varsayılan kapalıdır.
+- `tools/Oksis.DevSeed` ile test okulu kurulumu (API açılışında değil, elle; bkz. [[seed-runbook]] §3).
 
 **Development dışında:**
 

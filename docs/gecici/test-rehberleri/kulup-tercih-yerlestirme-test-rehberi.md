@@ -5,28 +5,29 @@
 **Kaynak:** `teknik-analizler/kulupler/kulup-tercih-ve-yerlestirme-plani.md` (§3–§5, §9 kararlar, §11 notlar) · API duman testi: `postman/kulupler/`
 **Biçim emsali:** `kulup-modulu-test-rehberi.md` (kulüp modülü temel akışları; burada tekrar edilmez)
 
-Her senaryonun satırı: **[kod] başlık** — ön koşul · adımlar · beklenen · hesap. Hesaplar `@oksis.local`, parola hepsinde `Oksis1234!`.
+Her senaryonun satırı: **[kod] başlık** — ön koşul · adımlar · beklenen · hesap. Hesap sütunundaki `…s4` yazımları gerçek hesap değil, **rol adıdır** (§2).
 
 ---
 
 ## 1. Önce bunu oku
 
-1. **Okul `s4` kullanılır.** Tercih ve yerleştirme uçtan uca `s4`'te ölçüldü (öğrenciler şubelere kayıtlı, danışman öğretmenler var). Kulüp seed'de YOKTUR; senaryolar kulüp açmakla başlar. Hızlı giriş (web ve mobil) okul seçicisinde `4 - OKSİS Test Lisesi`'ni sunar; parola alanına tıklamak bazı tarayıcı eklentilerinin katmanını açtığı için hızlı giriş tercih edilir.
-   **Boş DB'de dikkat:** `s4` yapısı boş seed'lenir (`BareSchools`: kademe/şube/öğrenci kaydı yok) ve MEB kataloğu yüklü değilse `s1`–`s3` hiç seed'lenmez. Tercih kapsamı aktif öğrenci kaydından hesaplandığı için önce öğrenciler aktif sezona kaydedilmelidir (2026-10-13 koşusunda test DB'sine `academic.student_enrollments` satırı SQL ile eklendi, şubesiz). Aynı sebeple `s4`'te sezon sihirbazı "Sezonu Aç"ta "Okul için sınıf kademesi tanımlı değil" der; B3'ün aktivasyon ayağı kurulumsuz `s4`'te koşulamaz.
+1. **Bir test lisesi kullanılır** (ör. `KZM-AL`; `tools/Oksis.DevSeed` ile kurulur, bkz. [[seed-runbook]] §3). Giriş ekranındaki **DEV hızlı giriş** kutusundan okulu, rolü ve kullanıcıyı seç. Parola alanına tıklamak bazı tarayıcı eklentilerinin katmanını açtığı için hızlı giriş tercih edilir. Kulüp verisi YOKTUR; senaryolar kulüp açmakla başlar. Aşağıdaki `s4` ifadeleri seçtiğin bu okulu anlatır.
 2. **İdare modu özellik bayrağının arkasındadır:** web `.env.local` içinde `NEXT_PUBLIC_FEATURE_CLUB_ADMINISTRATION_ADMISSION=enabled` yoksa sihirbazda "İdare" seçeneği görünmez (K-11). Bayrak değişince `next dev` yeniden başlatılır.
 3. **Mod yalnız sezon aktivasyonunda yazılır.** Sihirbazda seçmek yetmez; sezon aktifleşene kadar okulun modu eski değerinde kalır. Aşağıdaki B bölümü bunu ölçer. İdare moduna geçmenin hızlı yolu test okulunda yeni sezonu sihirbazla açıp aktifleştirmektir.
 4. **Öğrenci/veli yüzü mobildir**, idare/danışman yüzü web'dedir. Mobilde Expo web hedefi (`http://localhost:8081`) yeterlidir; sayfa yenilemek oturumu düşürür.
-5. **Bildirim:** `s4` sezonu 15 Eylül 2026'da başladı; bildirim kutusunda görünür. Kuyruk birkaç saniye gecikebilir. Push gerçek cihazda ölçülmez (bkz. §10).
+5. **Bildirim:** sezon yürürlükte olduğu sürece bildirim kutusunda görünür. Kuyruk birkaç saniye gecikebilir. Push gerçek cihazda ölçülmez (bkz. §10).
 6. **Önce kaydeden önce** kuralı için tercihleri **arada 1-2 sn bırakarak** kaydet; kayıt anı milisaniye hassasiyetli ama aynı ana düşen kayıtta kimlik eşitliği bozar.
 
 ## 2. Hesaplar
 
+Parola: ortak dev parolası (`oksis-api/tools/Oksis.DevSeed/Safety/PasswordPolicy.cs`). Aynı satırdaki numaralar farklı kişileri ayırır; hızlı girişten o rolde birini seç ve test boyunca aynı kişiyi kullan.
+
 | Rol | Hesap | Not |
 | --- | --- | --- |
 | İdare | `mudur.s4` | `clubs.manage`; web |
-| İkinci idareci | `mudyrd.s4` (girişte profil seçimi ister: **Personel** seçilir) | N3 bildirimini alan kişi; bayat kayıt senaryosunda ikinci oturum |
+| İkinci idareci | `mudyrd.s4` (müdür yardımcısı; profil seçimi isterse **Personel**) | N3 bildirimini alan kişi; bayat kayıt senaryosunda ikinci oturum |
 | Danışman | `ogretmen.s4.07`, `ogretmen.s4.11` | Kulüp danışmanları |
-| Danışmanı olmayan öğretmen | `ogretmen.s4.01` (girişte profil seçimi ister: **Öğretmen** seçilir) | Kapsam kapısı |
+| Danışmanı olmayan öğretmen | `ogretmen.s4.01` (profil seçimi isterse **Öğretmen**) | Kapsam kapısı |
 | Öğrenci | `ogrenci.s4.001` … `ogrenci.s4.020` | Mobil; 002 üye, 003 bekleyen başvurulu, 020 şubesiz hazırlanır |
 | Veli | `veli.s4.005` | `ogrenci.s4.005`'in velisi |
 

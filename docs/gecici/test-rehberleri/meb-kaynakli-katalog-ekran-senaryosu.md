@@ -49,8 +49,8 @@ cd ~/Repositories/oksis/oksis-ui/apps/web && npm run dev   # http://localhost:30
 ```
 
 **Hesaplar:**
-- Platform: `platform@oksis.local` / `Oksis1234!`
-- Okul müdürü: `mudur.s2@oksis.local` / `Oksis1234!` (Atatürk Anadolu Lisesi)
+- Platform: platform giriş ekranındaki hızlı giriş listesinden seç (parola `appsettings.Development.json` → `PlatformBootstrap`)
+- Okul müdürü: DEV hızlı girişte bir test lisesi (ör. `KZM-AL`) seç, rol olarak müdürü seç
 - ⚠️ İkinci platform hesabı `onaylayan@oksis.local` **artık yok** — dev DB 21 Eylül'de
   sıfırlandı, o hesap seed'de değil elle eklenmişti. İki kişi kuralını (B5) denemek
   isteyen önce `platform.accounts`'a yeniden eklemeli.
@@ -92,7 +92,7 @@ ara alana taşınması.
 
 ### A1 · Giriş
 1. `http://localhost:3000/platform/login`
-2. `platform@oksis.local` / `Oksis1234!`
+2. Platform hesabıyla gir (hızlı giriş)
 3. **Beklenen:** `/platform/schools`'a düşer; sol menüde `Okullar · MEB Kaynakları ·
    İçe aktarmalar · Müfredat` görünür.
 
@@ -284,14 +284,14 @@ ara alana taşınması.
 1. Lise program listesini okuyup **"Anadolu İmam Hatip Lise6i Seçmeli Dersleri (A Grubu)
    10. 11. 12."** satırını bul.
 2. **Beklenen (karar sonrası):** Böyle bir satır listede olmamalı.
-3. Mevcut dev verisinde `OKSİS Dev Okulu` ve `Atatürk Anadolu Lisesi` bu programa bağlı —
-   ekranda okul satırında da görünür. `TB-224`'e kanıt ekle.
+3. Okul listesinde bu programa bağlı bir test okulu varsa satırında da görünür (lise test okulları:
+   `tools/Oksis.DevSeed/Manifest/okullar.json`). `TB-224`'e kanıt ekle.
 
 ---
 
 ## 6. Senaryo E — Okul tarafı: kademe ve şube
 
-**Giriş:** `http://localhost:3000/login` · `mudur.s2@oksis.local` / `Oksis1234!`
+**Giriş:** `http://localhost:3000/login` · DEV hızlı girişte bir test lisesi (ör. `KZM-AL`) ve müdür
 
 ### E1 · Kademeler kartı
 1. `Ayarlar` → `Yapı` sekmesi → `Kademeler` kartı.

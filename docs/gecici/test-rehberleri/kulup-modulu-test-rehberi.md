@@ -10,42 +10,38 @@
 
 ## 1. ⚠️ ÖNCE BUNU OKU
 
-**1) Kulüp verisi seed'de YOKTUR.** Dört okulda da sıfır kulüp var; test kulübü
-açmakla başlar. Ödev/not modüllerinin aksine kulüp **ders programına bağlı
-değildir** — tek koşul okulun yürürlükteki (`Active`) sezonudur ve o dört okulda
-da var. Yani teorik olarak her okul test edilebilir.
+**1) Kulüp verisi test okullarında YOKTUR.** DevSeed kulüp açmaz; testler kulüp
+açmakla başlar. Kulüp ders programına bağlı değildir; tek koşul okulun yürürlükteki
+(`Active`) sezonudur.
 
-**2) Yine de `s1` ile çalış.** İki nedenle:
-
-| Neden | Ayrıntı |
-| --- | --- |
-| Mobil hızlı giriş | `DEV_ACCOUNTS` **`s1`'e sabit** (`login-screen.tsx:31`). Öğrenci/veli yüzü yalnız mobilde yaşıyor; başka okulda her girişte kimlik elle yazılır. |
-| İki çocuklu veli | `veli.s1.001` hem **Caner Aydın (10-A)** hem **Serkan Aydın (12-A)** velisi. Veli özet ekranı (uç 31) ancak çok çocuklu velide ölçülür. |
+**2) Tek bir lise seç ve onunla çalış** (ör. `KZM-AL`). Test okulları
+`tools/Oksis.DevSeed` ile kurulur (bkz. [[seed-runbook]] §3).
 
 **3) Öğrenci ve veli yüzü web'de YOKTUR — bu kusur değil.** `clubs-screen.tsx`
 o iki rolde "Kulüpler şu an mobil uygulamada" kartı basar. Web = yönetici +
 danışman; mobil = öğrenci + veli (+ danışman).
 
-**4) `s1`'in dört hesabı da tek profillidir** (30 Ağustos'ta ölçüldü) — girişte
-profil seçim ekranı çıkmaz. `s4`'te öğretmenler çift profilli, orada takılırsın.
-
 ---
 
-## 2. Kullanıcı bilgileri
+## 2. Kullanıcılar
 
-**Parola — hepsinde aynı:** `Oksis1234!` · hepsi `@oksis.local`
+Giriş için (web ve mobil) giriş ekranındaki **DEV hızlı giriş** kutusundan bir test okulu (ör. `KZM-AL`, Özel Kuzeyışık Koleji Merkez Kampüsü Anadolu Lisesi), sonra ilgili rolü ve kullanıcıyı seç.
+Parola: ortak dev parolası (`oksis-api/tools/Oksis.DevSeed/Safety/PasswordPolicy.cs`).
 
-| Rol | E-posta | Kim | Ne için |
-| --- | --- | --- | --- |
-| **Yönetici** | `mudur.s1` | — | Kulüp açma/düzenleme/durum, okul geneli liste |
-| Müdür yrd. | `mudyrd.s1` | — | İkinci yönetici (yetki farkı) |
-| **Danışman** | `ogretmen.s1.01` | İbrahim Öztürk | **Ana danışman.** Kulüplerim, üye/başvuru, etkinlik, duyuru, roster |
-| İkinci öğretmen | `ogretmen.s1.02` | Büşra Aydın | Kapsam kapısı testi (danışmanı olmadığı kulüp → 404) |
-| **Öğrenci** | `ogrenci.s1.001` | Caner Aydın · 10-A | Keşif, katılma, etkinlik kaydı, geçmiş |
-| Öğrenci 2 | `ogrenci.s1.002` | Leyla Özdemir · 10-B | Kontenjan/onay ikinci eli |
-| Öğrenci 3 | `ogrenci.s1.003` | Eren Arslan · 11-A | Ret ve "dolu" hâli |
-| Kardeş | `ogrenci.s1.051` | Serkan Aydın · 12-A | Velinin **ikinci** çocuğu |
-| **Veli** | `veli.s1.001` | — | Caner + Serkan'ın velisi; salt-okunur |
+Aşağıdaki akışlarda geçen kısaltmalar gerçek hesap değil, **rol adıdır**:
+
+| Akışta yazan | Hızlı girişte seçilecek | Ne için |
+| --- | --- | --- |
+| `mudur.s1` | Okul müdürü | Kulüp açma/düzenleme/durum, okul geneli liste |
+| `mudyrd.s1` | Müdür yardımcısı | İkinci yönetici (yetki farkı) |
+| `ogretmen.s1.01` | Bir öğretmen (**ana danışman**) | Kulüplerim, üye/başvuru, etkinlik, duyuru, roster |
+| `ogretmen.s1.02` | Başka bir öğretmen | Kapsam kapısı (danışmanı olmadığı kulüp → 404) |
+| `ogrenci.s1.001` | Birinci öğrenci | Keşif, katılma, etkinlik kaydı, geçmiş |
+| `ogrenci.s1.002` | İkinci öğrenci | Kontenjan/onay ikinci eli |
+| `ogrenci.s1.003` | Üçüncü öğrenci | Ret ve "dolu" hâli |
+| `veli.s1.001` | Birinci öğrencinin velisi | Salt okunur |
+
+Veli özet ekranının çok çocuklu hâli (uç 31) için iki çocuğu olan bir veli gerekir.
 
 ---
 
@@ -249,11 +245,12 @@ kartında "başvuru açık" **yazmamalı** (D1/D8).
 
 ```bash
 API=http://localhost:5112/api/v1
+# DEV_PAROLA: ortak dev parolası; e-postalar hızlı girişte görünür
 tok() { curl -s -X POST $API/auth/account/login -H 'Content-Type: application/json' \
-  -d "{\"identifier\":\"$1\",\"password\":\"Oksis1234!\",\"channel\":\"web\"}" \
+  -d "{\"identifier\":\"$1\",\"password\":\"$DEV_PAROLA\",\"channel\":\"web\"}" \
   | python3 -c "import sys,json;print(json.load(sys.stdin)['data']['accessToken'])"; }
 
-ADM=$(tok mudur.s1@oksis.local)
+ADM=$(tok "$MUDUR_EPOSTA")     # ör. mudur@kzm-al.test
 curl -s -H "Authorization: Bearer $ADM" $API/clubs                 # okul geneli liste
 curl -s -H "Authorization: Bearer $ADM" $API/clubs/advisor-options # danışman havuzu
 ```
@@ -288,7 +285,7 @@ kutularına işlendi. En ağır üçü:
   kaydedilmemişti; API **hiç açılmıyordu**
   (`Unable to resolve service ... ClubAnnouncementReader`). Kayıt
   `DependencyInjection.cs`'e eklendi.
-- `s4` (OKSİS Test Lisesi) üzerinde 34 ucun ana zinciri curl ile koşuldu ve
+- (O tarihteki demo okul, artık yok.) `s4` (OKSİS Test Lisesi) üzerinde 34 ucun ana zinciri curl ile koşuldu ve
   yeşil: kulüp aç → aktif → başvuru → onay → üye → etkinlik → yayın → kayıt →
   roster → duyuru → geçmiş → veli özeti. Duman kulüpleri sonra **arşivlendi**.
 - `s4` öğrencilerinin `section` alanı boş dönüyor; **veri**, kusur değil —
